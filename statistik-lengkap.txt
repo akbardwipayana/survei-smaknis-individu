@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Statistik Admin - SMAKNIS</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .main {
+            margin-left: 260px;
+            padding: 35px 38px;
+            max-width: 1800px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .section {
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 3px 12px #00000008;
+            margin-bottom: 22px;
+        }
+
+        .section h2 {
+            font-size: 19px;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .chart-container {
+            height: 370px;
+            position: relative;
+            width: 100%;
+        }
+
+        .slide-navigation {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 22px;
+            padding-top: 17px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .slide-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .slide-button:hover:not(:disabled) {
+            background: #1d4ed8;
+        }
+
+        .slide-button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .slide-info {
+            text-align: center;
+            color: #2563eb;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .slide-info small {
+            display: block;
+            margin-top: 5px;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        .slide-dots {
+            display: flex;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 15px;
+        }
+
+        .slide-dot {
+            width: 9px;
+            height: 9px;
+            background: #cbd5e1;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .slide-dot.active {
+            background: #2563eb;
+            width: 22px;
+            border-radius: 10px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+            font-weight: 700;
+        }
+
+        td {
+            color: #334155;
+        }
+
+        .percentage {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .average {
+            font-weight: bold;
+            color: #16a34a;
+        }
+
+        .empty {
+            text-align: center;
+            color: #94a3b8;
+            padding: 25px;
+        }
+
+        html[data-guru-theme="dark"] body {
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+
+        html[data-guru-theme="dark"] .header h1 {
+            color: #f1f5f9;
+        }
+
+        html[data-guru-theme="dark"] .header p,
+        html[data-guru-theme="dark"] .description {
+            color: #94a3b8;
+        }
+
+        html[data-guru-theme="dark"] .section {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
+        html[data-guru-theme="dark"] .section h2,
+        html[data-guru-theme="dark"] td {
+            color: #e2e8f0;
+        }
+
+        html[data-guru-theme="dark"] th {
+            background: #26364d;
+            color: #bfdbfe;
+        }
+
+        html[data-guru-theme="dark"] td,
+        html[data-guru-theme="dark"] th,
+        html[data-guru-theme="dark"] .slide-navigation {
+            border-color: #334155;
+        }
+
+        html[data-guru-theme="dark"] .slide-info {
+            color: #93c5fd;
+        }
+
+        html[data-guru-theme="dark"] .slide-info small {
+            color: #94a3b8;
+        }
+
+        html[data-guru-theme="dark"] .slide-dot {
+            background: #475569;
+        }
+
+        html[data-guru-theme="dark"] .slide-dot.active {
+            background: #3b82f6;
+        }
+
+        @media(max-width: 700px) {
+            .main {
+                margin-left: 0;
+                padding: 22px 16px;
+            }
+
+            .section {
+                padding: 18px;
+            }
+
+            .chart-container {
+                height: 320px;
+            }
+
+            .slide-button {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .slide-navigation {
+                gap: 8px;
+            }
+        }
+
+        @media print {
+            .slide-navigation,
+            .slide-dots {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+@include('layouts.sidebar', ['active' => 'statistik'])
+
+<main class="main">
+
+    <header class="header">
+        <h1>Statistik Hasil Survei</h1>
+        <p>Visualisasi dan perhitungan hasil jawaban survei siswa SMAKNIS.</p>
+    </header>
+
+    <!-- 1. GRAFIK BATANG -->
+    <section class="section">
+        <h2>1. Grafik Batang</h2>
+
+        <p class="description">
+            Jumlah jawaban pilihan siswa pada setiap survei.
+            Nomor survei ditampilkan di sebelah kiri grafik.
+            Maksimal 5 survei ditampilkan dalam setiap slide.
+        </p>
+
+        <div class="chart-container">
+            <canvas id="grafikBatang"></canvas>
+        </div>
+
+        <div class="slide-navigation">
+            <button type="button" class="slide-button"
+                id="previousSlide" onclick="changeSlide(-1)">
+                ← Sebelumnya
+            </button>
+
+            <div class="slide-info">
+                <span id="slideNumber">Slide 1 dari 1</span>
+                <small id="slideRange">Belum ada data survei</small>
+            </div>
+
+            <button type="button" class="slide-button"
+                id="nextSlide" onclick="changeSlide(1)">
+                Selanjutnya →
+            </button>
+        </div>
+
+        <div class="slide-dots" id="slideDots"></div>
+    </section>
+
+    <!-- 2. GRAFIK LINGKARAN -->
+    <section class="section">
+        <h2>2. Grafik Lingkaran</h2>
+
+        <p class="description">
+            Perbandingan jumlah jawaban siswa pada setiap survei.
+            Nomor survei menggunakan kode yang sama dengan grafik batang.
+        </p>
+
+        <div class="chart-container">
+            <canvas id="grafikLingkaran"></canvas>
+        </div>
+    </section>
+
+    <!-- 3. PERSENTASE -->
+    <section class="section">
+        <h2>3. Persentase</h2>
+
+        <p class="description">
+            Persentase pilihan jawaban berdasarkan jumlah jawaban
+            pada pertanyaan yang sama.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Survei</th>
+                        <th>Pertanyaan</th>
+                        <th>Pilihan Jawaban</th>
+                        <th>Jumlah</th>
+                        <th>Persentase</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @forelse($persentaseJawaban as $item)
+                        <tr>
+                            <td>{{ $item->nama_survei }}</td>
+                            <td>{{ $item->pertanyaan }}</td>
+                            <td>{{ $item->pilihan }}</td>
+                            <td>{{ $item->jumlah }}</td>
+                            <td class="percentage">
+                                {{ number_format($item->persentase, 2, ',', '.') }}%
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="empty">
+                                Belum ada data jawaban pilihan siswa.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 4. NILAI RATA-RATA -->
+    <section class="section">
+        <h2>4. Nilai Rata-Rata</h2>
+
+        <p class="description">
+            Rata-rata nilai jawaban siswa untuk setiap pertanyaan skala Likert.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Survei</th>
+                        <th>Pertanyaan</th>
+                        <th>Nilai Rata-Rata</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @forelse($nilaiRataRata as $item)
+                        <tr>
+                            <td>{{ $item->nama_survei }}</td>
+                            <td>{{ $item->pertanyaan }}</td>
+                            <td class="average">
+                                {{ number_format($item->rata_rata, 2, ',', '.') }}
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="3" class="empty">
+                                Belum ada data nilai Likert untuk dihitung.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    Chart.defaults.font.family = 'Arial';
+
+    // DATA GRAFIK DARI DATABASE
+    const namaGrafikBatang = @json($grafikBatang->pluck('label')->values());
+    const jumlahGrafikBatang = @json($grafikBatang->pluck('jumlah')->values());
+
+    // KODE SURVEI DIMULAI DARI 1001
+    const dataGrafik = namaGrafikBatang.map((nama, index) => ({
+        kode: 1001 + index,
+        nama: nama,
+        jumlah: Number(jumlahGrafikBatang[index]) || 0
+    }));
+
+    // MAKSIMAL 5 SURVEI SETIAP SLIDE
+    const dataPerSlide = 5;
+    const totalSlide = Math.ceil(dataGrafik.length / dataPerSlide);
+
+    let currentSlide = 0;
+    let chartBatang = null;
+
+    const warna = [
+        '#2563eb',
+        '#16a34a',
+        '#f59e0b',
+        '#9333ea',
+        '#ec4899',
+        '#0891b2',
+        '#ef4444',
+        '#84cc16',
+        '#6366f1',
+        '#d946ef'
+    ];
+
+    // GRAFIK BATANG
+    function renderGrafikBatang() {
+
+        const mulai = currentSlide * dataPerSlide;
+        const dataSlide = dataGrafik.slice(
+            mulai,
+            mulai + dataPerSlide
+        );
+
+        const nomor = dataSlide.map(item => String(item.kode));
+        const jumlah = dataSlide.map(item => item.jumlah);
+        const nama = dataSlide.map(item => item.nama);
+
+        document.getElementById('slideNumber').textContent =
+            `Slide ${currentSlide + 1} dari ${Math.max(totalSlide, 1)}`;
+
+        document.getElementById('slideRange').textContent =
+            dataSlide.length > 0
+                ? `Nomor survei ${dataSlide[0].kode} - ${dataSlide[dataSlide.length - 1].kode}`
+                : 'Belum ada data survei';
+
+        document.getElementById('previousSlide').disabled =
+            currentSlide === 0 || totalSlide === 0;
+
+        document.getElementById('nextSlide').disabled =
+            currentSlide >= totalSlide - 1 || totalSlide === 0;
+
+        // TITIK NAVIGASI
+        const dots = document.getElementById('slideDots');
+        dots.innerHTML = '';
+
+        for (let i = 0; i < totalSlide; i++) {
+            const dot = document.createElement('button');
+
+            dot.type = 'button';
+            dot.className = 'slide-dot' +
+                (i === currentSlide ? ' active' : '');
+
+            dot.setAttribute('aria-label', `Buka slide ${i + 1}`);
+
+            dot.addEventListener('click', function () {
+                currentSlide = i;
+                renderGrafikBatang();
+            });
+
+            dots.appendChild(dot);
+        }
+
+        if (chartBatang) {
+            chartBatang.destroy();
+            chartBatang = null;
+        }
+
+        if (dataSlide.length === 0) {
+            return;
+        }
+
+        chartBatang = new Chart(
+            document.getElementById('grafikBatang'),
+            {
+                type: 'bar',
+
+                data: {
+                    labels: nomor,
+
+                    datasets: [{
+                        label: 'Jumlah Jawaban',
+                        data: jumlah,
+
+                        backgroundColor: dataSlide.map(
+                            (_, index) => warna[index % warna.length]
+                        ),
+
+                        borderRadius: 7,
+                        borderSkipped: false,
+                        barThickness: 35
+                    }]
+                },
+
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    animation: {
+                        duration: 600
+                    },
+
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        },
+
+                        tooltip: {
+                            callbacks: {
+                                title: function(items) {
+                                    const index = items[0].dataIndex;
+                                    return 'Nomor Survei ' + nomor[index];
+                                },
+
+                                afterTitle: function(items) {
+                                    const index = items[0].dataIndex;
+                                    return nama[index];
+                                },
+
+                                label: function(context) {
+                                    return 'Jumlah Jawaban: ' + context.raw;
+                                }
+                            }
+                        }
+                    },
+
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0
+                            },
+                            title: {
+                                display: true,
+                                text: 'Jumlah Jawaban'
+                            }
+                        },
+
+                        y: {
+                            ticks: {
+                                autoSkip: false,
+                                font: {
+                                    size: 12,
+                                    weight: 'bold'
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: 'Nomor Survei'
+                            }
+                        }
+                    }
+                }
+            }
+        );
+    }
+
+    // PINDAH SLIDE
+    window.changeSlide = function(direction) {
+        const tujuan = currentSlide + direction;
+
+        if (tujuan < 0 || tujuan >= totalSlide) {
+            return;
+        }
+
+        currentSlide = tujuan;
+        renderGrafikBatang();
+    };
+
+    renderGrafikBatang();
+
+
+    // GRAFIK LINGKARAN
+    // Menggunakan data yang sama dengan grafik batang agar nomor
+    // dan urutan surveinya selalu cocok.
+    if (dataGrafik.length > 0) {
+
+        new Chart(
+            document.getElementById('grafikLingkaran'),
+            {
+                type: 'doughnut',
+
+                data: {
+                    labels: dataGrafik.map(item => String(item.kode)),
+
+                    datasets: [{
+                        label: 'Jumlah Jawaban',
+
+                        data: dataGrafik.map(item => item.jumlah),
+
+                        backgroundColor: dataGrafik.map(
+                            (_, index) => warna[index % warna.length]
+                        ),
+
+                        borderWidth: 2
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        },
+
+                        tooltip: {
+                            callbacks: {
+                                title: function(items) {
+                                    const index = items[0].dataIndex;
+                                    return 'Nomor Survei ' + dataGrafik[index].kode;
+                                },
+
+                                afterTitle: function(items) {
+                                    const index = items[0].dataIndex;
+                                    return dataGrafik[index].nama;
+                                },
+
+                                label: function(context) {
+                                    return 'Jumlah Jawaban: ' + context.raw;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        );
+    }
+
+});
+</script>
+
+</body>
+</html>

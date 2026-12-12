@@ -1,0 +1,118 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Survey;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+
+class ResultController extends Controller
+{
+    public function show(Survey $survey)
+    {
+        // Guru hanya boleh melihat hasil kategori tertentu
+        if (
+            Auth::user()->role === 'guru' &&
+            !in_array($survey->kategori, [
+                'Pembelajaran',
+                'Fasilitas Sekolah',
+            ])
+        ) {
+            abort(403, 'Kamu tidak memiliki akses ke hasil survei ini.');
+        }
+
+        // Menghitung jumlah responden unik
+        $totalResponden = DB::table('responses')
+            ->where('survey_id', $survey->id)
+            ->distinct()
+            ->count('user_id');
+
+        // Rekap pilihan jawaban PG dan Likert
+        $counts = DB::table('answers')
+            ->join('questions', 'answers.question_id', '=', 'questions.id')
+            ->leftJoin('options', 'answers.option_id', '=', 'options.id')
+            ->where('questions.survey_id', $survey->id)
+            ->whereIn('questions.type', ['pg', 'likert'])
+            ->select(
+                'questions.id as question_id',
+                'questions.teks as pertanyaan',
+                'questions.type as tipe',
+                'options.label as pilihan',
+                DB::raw('COUNT(answers.id) as jumlah')
+            )
+            ->groupBy(
+                'questions.id',
+                'questions.teks',
+                'questions.type',
+                'options.id',
+                'options.label'
+            )
+            ->get();
+
+        // Menghitung total jawaban per pertanyaan
+        $totalPerPertanyaan = $counts
+            ->groupBy('question_id')
+            ->map(function ($items) {
+                return $items->sum('jumlah');
+            });
+
+        // Menghitung persentase setiap pilihan
+        $counts = $counts->map(function ($item) use ($totalPerPertanyaan) {
+            $total = $totalPerPertanyaan[$item->question_id] ?? 0;
+
+            $item->persentase = $total > 0
+                ? round(($item->jumlah / $total) * 100, 2)
+                : 0;
+
+            return $item;
+        });
+
+        // Menghitung rata-rata nilai Likert
+        $avgLikert = DB::table('answers')
+            ->join('questions', 'answers.question_id', '=', 'questions.id')
+            ->join('options', 'answers.option_id', '=', 'options.id')
+            ->where('questions.survey_id', $survey->id)
+            ->where('questions.type', 'likert')
+            ->select(
+                'questions.id as question_id',
+                'questions.teks as pertanyaan',
+                DB::raw('AVG(options.nilai) as rata_rata'),
+                DB::raw('COUNT(answers.id) as total_jawaban')
+            )
+            ->groupBy('questions.id', 'questions.teks')
+            ->get();
+
+        // Menghitung seluruh jawaban Essay
+        $totalEssay = DB::table('answers')
+            ->join('questions', 'answers.question_id', '=', 'questions.id')
+            ->where('questions.survey_id', $survey->id)
+            ->where('questions.type', 'essay')
+            ->whereNotNull('answers.teks')
+            ->where('answers.teks', '<>', '')
+            ->count();
+
+        // Mengambil maksimal 20 jawaban Essay terbaru
+        $essays = DB::table('answers')
+            ->join('questions', 'answers.question_id', '=', 'questions.id')
+            ->where('questions.survey_id', $survey->id)
+            ->where('questions.type', 'essay')
+            ->whereNotNull('answers.teks')
+            ->where('answers.teks', '<>', '')
+            ->select(
+                'questions.teks as pertanyaan',
+                'answers.teks as jawaban'
+            )
+            ->latest('answers.created_at')
+            ->limit(20)
+            ->get();
+
+        return view('results.show', compact(
+            'survey',
+            'counts',
+            'avgLikert',
+            'essays',
+            'totalResponden',
+            'totalEssay'
+        ));
+    }
+}

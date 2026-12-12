@@ -1,0 +1,306 @@
+/* =====================================
+   TEMA SMAKNIS - ADMIN & GURU
+===================================== */
+
+/* TOMBOL TEMA */
+.guru-theme-button,
+.theme-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 13px;
+    margin-top: 8px;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    background: #1e293b;
+    color: #e2e8f0;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.guru-theme-button:hover,
+.theme-toggle:hover {
+    background: #334155;
+}
+
+.guru-theme-icon,
+.theme-toggle-icon {
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: #334155;
+    font-size: 15px;
+}
+
+/* =====================================
+   MODE GELAP
+===================================== */
+
+html[data-guru-theme="dark"] body {
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+}
+
+/* Latar belakang utama */
+html[data-guru-theme="dark"] .main,
+html[data-guru-theme="dark"] main,
+html[data-guru-theme="dark"] .container,
+html[data-guru-theme="dark"] .container-fluid,
+html[data-guru-theme="dark"] .content,
+html[data-guru-theme="dark"] .content-wrapper,
+html[data-guru-theme="dark"] .page-content {
+    background-color: #0f172a !important;
+    color: #e2e8f0 !important;
+}
+
+/* Semua kartu dan panel */
+html[data-guru-theme="dark"] .panel,
+html[data-guru-theme="dark"] .settings-card,
+html[data-guru-theme="dark"] .card-stat,
+html[data-guru-theme="dark"] .content-card,
+html[data-guru-theme="dark"] .card,
+html[data-guru-theme="dark"] .card-body,
+html[data-guru-theme="dark"] .card-header,
+html[data-guru-theme="dark"] .card-footer,
+html[data-guru-theme="dark"] .bg-white,
+html[data-guru-theme="dark"] .modal-content,
+html[data-guru-theme="dark"] .dropdown-menu,
+html[data-guru-theme="dark"] .list-group-item,
+html[data-guru-theme="dark"] .accordion-item,
+html[data-guru-theme="dark"] .accordion-body {
+    background-color: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+/* Kotak statistik */
+html[data-guru-theme="dark"] .stat-card,
+html[data-guru-theme="dark"] .stat-box,
+html[data-guru-theme="dark"] .info-card,
+html[data-guru-theme="dark"] .dashboard-card {
+    background-color: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+/* Judul dan teks tebal */
+html[data-guru-theme="dark"] h1,
+html[data-guru-theme="dark"] h2,
+html[data-guru-theme="dark"] h3,
+html[data-guru-theme="dark"] h4,
+html[data-guru-theme="dark"] h5,
+html[data-guru-theme="dark"] h6,
+html[data-guru-theme="dark"] .fw-bold,
+html[data-guru-theme="dark"] .info-value,
+html[data-guru-theme="dark"] .section-title,
+html[data-guru-theme="dark"] .page-title,
+html[data-guru-theme="dark"] .card-title {
+    color: #f1f5f9 !important;
+}
+
+/* Teks biasa */
+html[data-guru-theme="dark"] p,
+html[data-guru-theme="dark"] label,
+html[data-guru-theme="dark"] .text-secondary,
+html[data-guru-theme="dark"] .text-muted,
+html[data-guru-theme="dark"] .breadcrumb-text,
+html[data-guru-theme="dark"] .page-description,
+html[data-guru-theme="dark"] .section-subtitle,
+html[data-guru-theme="dark"] .info-label,
+html[data-guru-theme="dark"] .form-hint,
+html[data-guru-theme="dark"] small {
+    color: #a8b5c8 !important;
+}
+
+/* Link */
+html[data-guru-theme="dark"] a:not(.btn):not(.nav-link) {
+    color: #93c5fd;
+}
+
+/* Form */
+html[data-guru-theme="dark"] .form-control,
+html[data-guru-theme="dark"] .form-select,
+html[data-guru-theme="dark"] .form-control:focus,
+html[data-guru-theme="dark"] textarea,
+html[data-guru-theme="dark"] select,
+html[data-guru-theme="dark"] input:not([type="checkbox"]):not([type="radio"]) {
+    background-color: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+html[data-guru-theme="dark"] .form-control:disabled,
+html[data-guru-theme="dark"] input:disabled {
+    background-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+html[data-guru-theme="dark"] input::placeholder,
+html[data-guru-theme="dark"] textarea::placeholder,
+html[data-guru-theme="dark"] .form-control::placeholder {
+    color: #94a3b8 !important;
+}
+
+/* Tabel */
+html[data-guru-theme="dark"] .table {
+    --bs-table-bg: #1e293b;
+    --bs-table-color: #e2e8f0;
+    --bs-table-border-color: #475569;
+    --bs-table-striped-bg: #263449;
+    --bs-table-striped-color: #e2e8f0;
+    --bs-table-hover-bg: #334155;
+    --bs-table-hover-color: #fff;
+    color: #e2e8f0 !important;
+}
+
+html[data-guru-theme="dark"] .table td,
+html[data-guru-theme="dark"] .table th {
+    background-color: transparent;
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+}
+
+html[data-guru-theme="dark"] .table-primary {
+    --bs-table-bg: #1d4ed8;
+    --bs-table-color: #fff;
+    --bs-table-border-color: #3b82f6;
+}
+
+/* Border */
+html[data-guru-theme="dark"] .border,
+html[data-guru-theme="dark"] .border-bottom,
+html[data-guru-theme="dark"] .border-top,
+html[data-guru-theme="dark"] hr {
+    border-color: #334155 !important;
+}
+
+/* Tombol */
+html[data-guru-theme="dark"] .btn-outline-secondary {
+    color: #cbd5e1 !important;
+    border-color: #64748b !important;
+}
+
+html[data-guru-theme="dark"] .btn-outline-secondary:hover {
+    background-color: #334155 !important;
+}
+
+/* Profil */
+html[data-guru-theme="dark"] .profile-preview,
+html[data-guru-theme="dark"] .account-info,
+html[data-guru-theme="dark"] .info-item {
+    background-color: #263449 !important;
+    border-color: #475569 !important;
+    color: #e2e8f0 !important;
+}
+
+/* Alert */
+html[data-guru-theme="dark"] .alert-info {
+    background-color: #172554 !important;
+    color: #bfdbfe !important;
+    border-color: #1d4ed8 !important;
+}
+
+html[data-guru-theme="dark"] .alert-success {
+    background-color: #14532d !important;
+    color: #dcfce7 !important;
+    border-color: #166534 !important;
+}
+
+html[data-guru-theme="dark"] .alert-danger {
+    background-color: #7f1d1d !important;
+    color: #fee2e2 !important;
+    border-color: #991b1b !important;
+}
+
+/* Footer */
+html[data-guru-theme="dark"] .footer-text,
+html[data-guru-theme="dark"] footer {
+    color: #94a3b8 !important;
+}
+
+/* Transisi */
+body,
+.main,
+main,
+.card,
+.panel,
+.settings-card,
+.card-stat,
+.content-card,
+.bg-white,
+.modal-content,
+.dropdown-menu {
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+
+/* =====================================
+   PERBAIKAN DASHBOARD GURU
+===================================== */
+
+html[data-guru-theme="dark"] .welcome-card,
+html[data-guru-theme="dark"] .stat-card,
+html[data-guru-theme="dark"] .content-card,
+html[data-guru-theme="dark"] .profile-card {
+    background-color: #1e293b !important;
+    color: #e2e8f0 !important;
+    border: 1px solid #334155 !important;
+}
+
+/* Judul kartu */
+html[data-guru-theme="dark"] .welcome-card h4,
+html[data-guru-theme="dark"] .content-card h5,
+html[data-guru-theme="dark"] .profile-card h5 {
+    color: #f8fafc !important;
+}
+
+/* Angka statistik */
+html[data-guru-theme="dark"] .stat-card h2 {
+    color: #60a5fa !important;
+}
+
+/* Keterangan statistik */
+html[data-guru-theme="dark"] .stat-card p,
+html[data-guru-theme="dark"] .welcome-card p,
+html[data-guru-theme="dark"] .content-card p,
+html[data-guru-theme="dark"] .content-card small,
+html[data-guru-theme="dark"] .profile-label {
+    color: #a8b5c8 !important;
+}
+
+/* Informasi profil */
+html[data-guru-theme="dark"] .profile-value {
+    color: #f1f5f9 !important;
+}
+
+/* Tabel dashboard */
+html[data-guru-theme="dark"] .content-card .table {
+    --bs-table-bg: #1e293b;
+    --bs-table-color: #e2e8f0;
+    --bs-table-striped-bg: #263449;
+    --bs-table-striped-color: #e2e8f0;
+    --bs-table-border-color: #475569;
+    color: #e2e8f0 !important;
+}
+
+html[data-guru-theme="dark"] .content-card .table td {
+    background-color: transparent !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-guru-theme="dark"] .content-card .table-primary th {
+    background-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    border-color: #3b82f6 !important;
+}
+
+/* Footer dashboard */
+html[data-guru-theme="dark"] .main footer {
+    color: #94a3b8 !important;
+}
